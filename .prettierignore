@@ -19,3 +19,4 @@ packages/*/tests/*.js
 packages/*/tests/*.d.ts
 apps/*/tests/*.js
 apps/*/tests/*.d.ts
+charts/*/templates/*.yaml

@@ -14,3 +14,10 @@ test-results/
 specs/
 .specify/
 .agents/
+*.secret.yaml
+secrets/
+.kube/
+kubeconfig*
+*.key
+*.crt
+.github/

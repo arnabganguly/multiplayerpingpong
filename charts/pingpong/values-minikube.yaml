@@ -1,0 +1,42 @@
+replicaCount: 1
+
+image:
+  repository: pingpong
+  tag: minikube
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 8080
+  targetPort: http
+  nodePort: null
+
+ingress:
+  enabled: false
+  className: nginx
+  hosts:
+    - host: pingpong.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+env:
+  APP_ENV: local
+  LOG_LEVEL: debug
+  PUBLIC_BASE_URL: http://pingpong.local
+
+secret:
+  create: true
+  existingSecret: ""
+  env: {}
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 48Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
