@@ -1,0 +1,13 @@
+.git/
+.gitignore
+.DS_Store
+*.swp
+*.tmp
+*.bak
+*.log
+node_modules/
+coverage/
+dist/
+build/
+charts/
+README.md

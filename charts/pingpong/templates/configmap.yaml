@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "pingpong.fullname" . }}-env
+  labels:
+    {{- include "pingpong.labels" . | nindent 4 }}
+{{- if .Values.env }}
+data:
+  {{- range $key, $value := .Values.env }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
+{{- else }}
+data: {}
+{{- end }}
